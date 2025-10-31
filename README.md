@@ -7,7 +7,7 @@ This example shows how to build a mipi-dsi driver for TorizonCore. The driver su
 To initialize the project once we must run the init script. It will fetch a TorizonCore image and initialize the submodules. This is only required once.
 
 ```bash
-./init.sh
+./init-verdin-imx8mp.sh
 ```
 
 # Build

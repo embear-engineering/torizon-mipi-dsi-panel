@@ -14,9 +14,12 @@
 # >> customization.
 input:
   easy-installer:
+    # local: _torizon-core-docker-verdin-imx8mp-Tezi_6.8.2+build.30.tar
+    local: torizon-docker-verdin-imx8mp-Tezi.tar
+    # remote: https://tezi.toradex.com/artifactory/torizoncore-oe-prod-frankfurt/scarthgap-7.x.y/release/13/verdin-imx8mp/torizon/torizon-docker/oedeploy/torizon-docker-verdin-imx8mp-Tezi_7.2.0+build.13.tar
     # >> Choose one of the options (REQUIRED):
     # >> (1) Image as local folder or tarball.
-    local: "./torizon-docker-verdin-imx8mp-Tezi.tar"
+    # local: torizon-core-docker-apalis-imx6-Tezi_5.2.0-devel-202104+build.11.tar
     # >> (2) Remote file (optionally with a filename and or a sha256 checksum):
     # remote: "https://artifacts.toradex.com/.../torizon-core-docker-apalis-imx8-Tezi_5.1.0%2Bbuild.1.tar"
     # remote: "https://artifacts.toradex.com/.../torizon-core-docker-colibri-imx6-Tezi_5.0.0-devel-202009%2Bbuild.2.tar;filename=torizon-core-docker-colibri-imx6-Tezi_5.0.0-devel-202009+build.2.tar;sha256sum=368595fa3fb00af9604e70311de3b04df6b30b280deec2f8918c46f479026ddb"
@@ -41,16 +44,17 @@ input:
 # >> the desired output image.
 customization:
   # >> Splash screen:
-  # splash-screen: custom-splash-screen.png
+  # splash-screen: logo.png
   # >> Directories overlayed to the base OSTree
   # filesystem:
-     # - changes/
+     # - changes1/
   device-tree:
     # >> Directories where to look for include files.
     include-dirs:
-      - device-trees/include/
+      - linux/include/
+      - linux/arch/arm64/boot/dts/freescale/
     # >> Custom device tree source:
-    # custom: device-trees/dts-arm32/imx6ull-colibri-eval-v3.dts
+    # custom: linux/arch/arm64/boot/dts/freescale/imx8mp-verdin-nonwifi-ivy.dts
     # >> Device-tree overlays configuration:
     overlays:
       # >> Whether to ignore all overlays from the base image (or ostree
@@ -62,16 +66,20 @@ customization:
         # - apalis-imx8_hdmi_overlay.dtbo
       # >> Overlays to add to output image.
       add:
-        - device-trees/overlays/verdin-imx8mp_am4001280_overlay.dts
+       # - verdin-imx8mp_backlight_overlay.dts
+       # - external/device-tree-overlays/overlays/verdin-imx8mp_panel-cap-touch-10inch-dsi_overlay.dts
+       - device-tree-overlays/verdin-imx8mp_ek79202_v4.dts
   kernel:
+    # arguments:
+      # - video=LVDS-1:1280x800M@60,panel_orientation=left_side_up
     # >> Custom kernel arguments.
     # arguments:
       # - key1=val1
       # - key2=val2
     # >> Modules to build and possibly load automatically.
     modules:
-      - source-dir: "sample-kernel-modules/mipi-dsi-panel"
-      #   autoload: false
+      - source-dir: panel-driver/  # DISABLED for testing
+      #   autoload: true
 
 # >> The output section defines properties of the output image.
 output:
@@ -117,7 +125,7 @@ output:
   # >> (2) Parameters for deploying to an Easy Installer image.
   easy-installer:
     # >> Output directory of the customized image (REQUIRED):
-    local: output_directory
+    local: custom_image/
     # >> Information used by Toradex Easy Installer:
     # name: "My customized image"
     # description: "My customized image (description)"
@@ -133,10 +141,10 @@ output:
       # >>     keep-double-dollar-sign are optional.
       # >>     When using a docker-compose file all config values with '$$' will be replaced
       # >>     by '$', unless keep-double-dollar-sign is set to true.
-      # compose-file: files/docker-compose.yml
+#      compose-file: docker-compose.yml
       # platform: linux/arm/v7
-      # username: "${USERNAME}"
-      # password: "${PASSWORD}"
+#       username: "indu"
+ #      password: "indu"
       # registry: hub.docker.com
       # ca-certificate: cacert.pem
       # keep-double-dollar-sign: false
